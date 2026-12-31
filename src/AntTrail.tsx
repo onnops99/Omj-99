@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, Sequence, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Ant} from './components/Ant';
 import {Caption} from './components/Caption';
 import {World} from './components/World';
@@ -156,18 +156,23 @@ export const AntTrail: React.FC = () => {
     <AbsoluteFill style={{backgroundColor: '#F8E7C3'}}>
       <Sequence durationInFrames={150}>
         <HookScene />
+        <Audio src={staticFile('narration-01.wav')} />
       </Sequence>
       <Sequence from={150} durationInFrames={300}>
         <DiscoverScene />
+        <Audio src={staticFile('narration-02.wav')} />
       </Sequence>
       <Sequence from={450} durationInFrames={450}>
         <ReturnScene />
+        <Audio src={staticFile('narration-03.wav')} />
       </Sequence>
       <Sequence from={900} durationInFrames={450}>
         <FollowScene />
+        <Audio src={staticFile('narration-04.wav')} />
       </Sequence>
       <Sequence from={1350} durationInFrames={450}>
         <ExplainScene />
+        <Audio src={staticFile('narration-05.wav')} />
       </Sequence>
     </AbsoluteFill>
   );

@@ -1,0 +1,20 @@
+name: Kota Lemang Typecheck
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: kota-lemang/package-lock.json
+      - run: npm ci
+        working-directory: kota-lemang
+      - run: npm run typecheck
+        working-directory: kota-lemang

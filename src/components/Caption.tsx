@@ -20,6 +20,7 @@ export const Caption: React.FC<{children: React.ReactNode; accent?: string}> = (
         left: 120,
         right: 120,
         top: 90,
+        zIndex: 20,
         display: 'flex',
         justifyContent: 'center',
         opacity,
